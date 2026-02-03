@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff5f9e, #ff86b7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(0.8);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-110vh) scale(1.4);
+            opacity: 0;
+        }
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 45px 70px;
+        border-radius: 25px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.35);
+        z-index: 2;
+    }
+
+    h1 {
+        color: white;
+        font-size: 2.6rem;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #fff;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        position: relative;
+        margin-top: 30px;
+        height: 120px;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.15rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        position: absolute;
+    }
+
+    #yes {
+        background: white;
+        color: #ff4f81;
+        font-weight: bold;
+        left: 0;
+    }
+
+    #yes:hover {
+        transform: scale(1.15);
+        background: #ffe1eb;
+    }
+
+    #no {
+        background: #ff3d6f;
+        color: white;
+        right: 0;
+    }
+
+    .warning {
+        color: white;
+        margin-top: 15px;
+        font-size: 0.95rem;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .love-message {
+        display: none;
+        color: white;
+        font-size: 1.9rem;
+        margin-top: 25px;
+        animation: pop 0.8s ease forwards;
+    }
+
+    @keyframes pop {
+        from {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey My Anu Darling  ❤️</h1>
+    <p>You make my heart smile every single day.</p>
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 🙃</button>
+    </div>
+
+    <div class="warning" id="warning">⚠️ No is not an option 😌</div>
+
+    <div class="love-message" id="loveMessage">
+        YAYYYY!!! 💕<br>
+        I knew it 😍 You just made me the happiest person alive!
+    </div>
+</div>
+
+<script>
+    /* Floating hearts generator */
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    const noButton = document.getElementById("no");
+    const warning = document.getElementById("warning");
+    const yesButton = document.getElementById("yes");
+    const loveMessage = document.getElementById("loveMessage");
+
+    /* Make NO button run FAST */
+    noButton.addEventListener("mouseenter", () => {
+        warning.style.opacity = "1";
+
+        const x = Math.random() * 400 - 200;
+        const y = Math.random() * 200 - 100;
+
+        noButton.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    noButton.addEventListener("mousemove", () => {
+        const x = Math.random() * 500 - 250;
+        const y = Math.random() * 250 - 125;
+
+        noButton.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    noButton.addEventListener("mouseleave", () => {
+        warning.style.opacity = "0";
+    });
+
+    yesButton.addEventListener("click", () => {
+        loveMessage.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
